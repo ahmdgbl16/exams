@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبارات لغتي والرياضيات — المرحلتان الابتدائية والمتوسطة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:#fff;overflow-x:hidden;
+  background:linear-gradient(135deg,#062a30 0%,#0b3b4a 30%,#123a6b 62%,#2a1a5e 100%);
+  background-size:220% 220%;animation:bgMove 18s ease-in-out infinite alternate;
+}
+@keyframes bgMove{from{background-position:0% 0%}to{background-position:100% 100%}}
+.glyphs{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.glyphs span{
+  position:absolute;bottom:-60px;font-weight:900;color:#ffffff14;
+  animation:floatUp linear infinite;user-select:none;
+}
+@keyframes floatUp{
+  from{transform:translateY(0) rotate(0deg)}
+  to{transform:translateY(-115vh) rotate(340deg)}
+}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:34px 16px 30px;text-align:center}
+.salawat{font-family:"Amiri",serif;font-size:19px;color:#f5d98b;opacity:0;animation:rise .8s .05s forwards}
+h1{
+  font-size:clamp(34px,7vw,56px);font-weight:900;line-height:1.35;margin:10px 0 4px;
+  background:linear-gradient(90deg,#ffe9a8,#f5b942 40%,#7fe3d4 75%,#a8c8ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;animation:rise .8s .15s forwards;
+}
+.sub{font-size:clamp(16px,3.4vw,21px);color:#d7e8f2;opacity:0;animation:rise .8s .25s forwards}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 26px;opacity:0;animation:rise .8s .35s forwards}
+.stats span{
+  background:#ffffff1c;border:1px solid #ffffff33;border-radius:999px;
+  padding:7px 20px;font-size:16px;font-weight:700;backdrop-filter:blur(6px);
+}
+.stats b{color:#ffe9a8}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.cards{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:820px){.cards{grid-template-columns:1fr 1fr}}
+.card{
+  position:relative;border-radius:26px;padding:28px 22px 24px;text-align:center;overflow:hidden;
+  background:#ffffff14;border:1px solid #ffffff2e;backdrop-filter:blur(10px);
+  box-shadow:0 18px 44px #00000055;opacity:0;animation:rise .9s forwards;
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 28px 56px #00000070}
+.card::before{
+  content:"";position:absolute;inset:0;opacity:.9;pointer-events:none;
+  background:radial-gradient(420px 200px at 50% -60px,var(--glow),transparent 70%);
+}
+.card.lughati{--glow:#f5b94255;animation-delay:.45s}
+.card.math{--glow:#2fd4c455;animation-delay:.6s}
+.icon{
+  width:92px;height:92px;margin:0 auto 12px;border-radius:28px;font-size:48px;
+  display:flex;align-items:center;justify-content:center;position:relative;
+  box-shadow:0 12px 26px #00000055;animation:bob 3.2s ease-in-out infinite;
+}
+.lughati .icon{background:linear-gradient(145deg,#f5b942,#e07b2a)}
+.math .icon{background:linear-gradient(145deg,#17b8a6,#0b6e8c);animation-delay:.5s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card h2{font-size:32px;font-weight:900;position:relative}
+.card .desc{color:#d7e8f2;font-size:16.5px;line-height:1.8;margin:6px 0 4px;position:relative}
+.card .count{font-size:17px;font-weight:700;color:#ffe9a8;margin-bottom:16px;position:relative}
+.stage{position:relative;margin-top:12px}
+.stage h3{font-size:15px;color:#a8c8d8;margin-bottom:8px;letter-spacing:.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{
+  text-decoration:none;color:#fff;background:#ffffff1f;border:1px solid #ffffff38;
+  border-radius:14px;padding:8px 14px;font-size:15.5px;font-weight:700;line-height:1.45;
+  transition:all .25s ease;
+}
+.chip small{display:block;font-size:12px;font-weight:400;color:#cfe3ee}
+.chip:hover{background:#ffffff38;transform:translateY(-3px) scale(1.04)}
+.enter{
+  display:inline-block;margin-top:22px;text-decoration:none;color:#12303a;position:relative;
+  font-size:20px;font-weight:900;padding:14px 46px;border-radius:999px;overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.lughati .enter{background:linear-gradient(90deg,#ffe9a8,#f5b942);box-shadow:0 10px 26px #f5b94255}
+.math .enter{background:linear-gradient(90deg,#a8f0e4,#2fd4c4);box-shadow:0 10px 26px #2fd4c455}
+.enter:hover{transform:scale(1.06)}
+.enter::after{
+  content:"";position:absolute;top:0;bottom:0;width:46px;left:-70px;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,#ffffff90,transparent);
+  animation:shine 2.8s ease-in-out infinite;
+}
+@keyframes shine{0%,55%{left:-70px}90%,100%{left:calc(100% + 30px)}}
+footer{margin-top:34px;opacity:0;animation:rise .8s .8s forwards}
+footer .name{font-size:19px;font-weight:900;color:#ffe9a8}
+footer .dua{font-family:"Amiri",serif;font-size:17px;color:#d7e8f2;margin-top:2px}
+#veil{
+  position:fixed;inset:0;z-index:9;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 45%,#164e63,#062a30 75%);
+  transition:opacity .38s ease;
+}
+#veil.on{opacity:1;pointer-events:auto}
+#veil .spin{
+  position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);
+  font-size:22px;font-weight:900;color:#ffe9a8;animation:pulse 1s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.97)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.03)}}
+</style>
+<script>
+/* ملكية: إعداد المعلم أحمد فتحي أبو جبل — اختبارات لغتي والرياضيات، النسخ الرسمية على نطاقاته المعتمدة فقط */
+(function(){var ok=['ahmdgbl16.github.io','ahmedgabal.com','www.ahmedgabal.com','localhost','127.0.0.1',''];var h=location.hostname,p=location.protocol;if(p==='capacitor:'||p==='ionic:'||p==='file:'||ok.indexOf(h)>-1)return;document.documentElement.style.display='none';document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<div dir="rtl" style="font-family:sans-serif;text-align:center;padding:60px 24px;font-size:22px;line-height:2">هذا التطبيق ملك للمعلم أحمد فتحي أبو جبل<br>وهذه نسخة غير مصرح بها لا تعمل خارج المواقع الرسمية</div>';document.documentElement.style.display='block';});})();
+</script>
+</head>
+<body>
+<div class="glyphs" id="glyphs"></div>
+<div class="wrap">
+  <div class="salawat">اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ ﷺ</div>
+  <h1>اختبارات لغتي والرياضيات</h1>
+  <div class="sub">المرحلتان الابتدائية والمتوسطة — اختبارات نهائية تفاعلية بتصحيح فوري</div>
+  <div class="stats">
+    <span><b>١٤</b> صفًّا</span>
+    <span><b>٣٬٢١٤</b> سؤالًا تفاعليًّا</span>
+    <span>تصحيح <b>فوري</b></span>
+    <span>من <b>الكتاب المدرسي</b></span>
+  </div>
+
+  <div class="cards">
+    <section class="card lughati">
+      <div class="icon">📚</div>
+      <h2>لغتي الخالدة</h2>
+      <p class="desc">اختبارات نهائية تفاعلية في لغتي، كل سؤال له إجابة تفاعلية وتصحيح فوري.</p>
+      <div class="count">٧ صفوف · ١٬٣٢٩ سؤالًا</div>
+      <div class="stage">
+        <h3>المرحلة الابتدائية</h3>
+        <div class="chips">
+          <a class="chip" href="https://ahmdgbl16.github.io/lughati-3e/">ثالث ابتدائي<small>١٤٢ سؤالًا</small></a>
+          <a class="chip" href="https://ahmdgbl16.github.io/lughati-4e/">رابع ابتدائي<small>١٨٠ سؤالًا</small></a>
+          <a class="chip" href="https://ahmdgbl16.github.io/lughati-5e/">خامس ابتدائي<small>٢٤٥ سؤالًا</small></a>
+          <a class="chip" href="https://ahmdgbl16.github.io/lughati-6e/">سادس ابتدائي<small>٢٠٥ أسئلة</small></a>
+        </div>
+      </div>
+      <div class="stage">
+        <h3>المرحلة المتوسطة</h3>
+        <div class="chips">
+          <a class="chip" href="https://ahmdgbl16.github.io/lughati-1m/">أول متوسط<small>١٧٨ سؤالًا</small></a>
+          <a class="chip" href="https://ahmdgbl16.github.io/lughati-2m/">ثاني متوسط<small>٢١١ سؤالًا</small></a>
+          <a class="chip" href="https://ahmdgbl16.github.io/lughati-3m/">ثالث متوسط<small>١٦٨ سؤالًا</small></a>
+        </div>
+      </div>
+      <a class="enter" href="https://ahmdgbl16.github.io/lughati/">ادخل اختبارات لغتي</a>
+    </section>
+
+    <section class="card math">
+      <div class="icon">📐</div>
+      <h2>الرياضيات</h2>
+      <p class="desc">اختبارات نهائية تفاعلية في الرياضيات من نماذج الكتاب، بتصحيح فوري وشرح.</p>
+      <div class="count">٧ صفوف · ١٬٨٨٥ سؤالًا</div>
+      <div class="stage">
+        <h3>المرحلة الابتدائية</h3>
+        <div class="chips">
+          <a class="chip" href="https://ahmdgbl16.github.io/math-3e/">ثالث ابتدائي<small>١٩٦ سؤالًا</small></a>
+          <a class="chip" href="https://ahmdgbl16.github.io/math-4e/">رابع ابتدائي<small>١٤٢ سؤالًا</small></a>
+          <a class="chip" href="https://ahmdgbl16.github.io/math-5e/">خامس ابتدائي<small>٣٠٩ أسئلة</small></a>
+          <a class="chip" href="https://ahmdgbl16.github.io/math-6e/">سادس ابتدائي<small>٢٧٠ سؤالًا</small></a>
+        </div>
+      </div>
+      <div class="stage">
+        <h3>المرحلة المتوسطة</h3>
+        <div class="chips">
+          <a class="chip" href="https://ahmdgbl16.github.io/math-1m/">أول متوسط<small>٢٤٣ سؤالًا</small></a>
+          <a class="chip" href="https://ahmdgbl16.github.io/math-2m/">ثاني متوسط<small>٢٢٥ سؤالًا</small></a>
+          <a class="chip" href="https://ahmdgbl16.github.io/math-3m/">ثالث متوسط<small>٥٠٠ سؤال</small></a>
+        </div>
+      </div>
+      <a class="enter" href="https://ahmdgbl16.github.io/math/">ادخل اختبارات الرياضيات</a>
+    </section>
+  </div>
+
+  <footer>
+    <div class="name">إعداد المعلم: أحمد فتحي أبو جبل</div>
+    <div class="dua">رحم الله والديّ وغفر لهما</div>
+  </footer>
+</div>
+<div id="veil"><div class="spin">جارٍ الانتقال…</div></div>
+<script>function _0x1a1c(_0xcb6fae,_0x30a603){_0xcb6fae=_0xcb6fae-0x1ca;var _0x1963b9=_0x1963();var _0x1a1c6c=_0x1963b9[_0xcb6fae];if(_0x1a1c['fcbvTg']===undefined){var _0x19bbe8=function(_0x568ad3){var _0x570eb4='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0xb1df52='',_0x1367fb='';for(var _0x20e9ed=0x0,_0xfc8a4e,_0x10ff9f,_0x50702f=0x0;_0x10ff9f=_0x568ad3['charAt'](_0x50702f++);~_0x10ff9f&&(_0xfc8a4e=_0x20e9ed%0x4?_0xfc8a4e*0x40+_0x10ff9f:_0x10ff9f,_0x20e9ed++%0x4)?_0xb1df52+=String['fromCharCode'](0xff&_0xfc8a4e>>(-0x2*_0x20e9ed&0x6)):0x0){_0x10ff9f=_0x570eb4['indexOf'](_0x10ff9f);}for(var _0x3c73cb=0x0,_0x41e493=_0xb1df52['length'];_0x3c73cb<_0x41e493;_0x3c73cb++){_0x1367fb+='%'+('00'+_0xb1df52['charCodeAt'](_0x3c73cb)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x1367fb);};_0x1a1c['pJxGzO']=_0x19bbe8,_0x1a1c['AQulCF']={},_0x1a1c['fcbvTg']=!![];}var _0x111cf1=_0x1963b9[0x0],_0x15f355=_0xcb6fae+_0x111cf1,_0x2c95bb=_0x1a1c['AQulCF'][_0x15f355];return!_0x2c95bb?(_0x1a1c6c=_0x1a1c['pJxGzO'](_0x1a1c6c),_0x1a1c['AQulCF'][_0x15f355]=_0x1a1c6c):_0x1a1c6c=_0x2c95bb,_0x1a1c6c;}(function(_0x37d2a1,_0x2d3885){var _0x5f3bb3=_0x1a1c,_0x11119a=_0x37d2a1();while(!![]){try{var _0xca0c34=parseInt(_0x5f3bb3(0x1e8))/0x1*(-parseInt(_0x5f3bb3(0x1ce))/0x2)+-parseInt(_0x5f3bb3(0x1dd))/0x3+-parseInt(_0x5f3bb3(0x1e5))/0x4+parseInt(_0x5f3bb3(0x1ca))/0x5+parseInt(_0x5f3bb3(0x1da))/0x6*(-parseInt(_0x5f3bb3(0x1e2))/0x7)+parseInt(_0x5f3bb3(0x1de))/0x8*(-parseInt(_0x5f3bb3(0x1d4))/0x9)+parseInt(_0x5f3bb3(0x1df))/0xa;if(_0xca0c34===_0x2d3885)break;else _0x11119a['push'](_0x11119a['shift']());}catch(_0x25dc8d){_0x11119a['push'](_0x11119a['shift']());}}}(_0x1963,0xb0398),(function(){var _0x179718=_0x1a1c,_0xb1df52=['ط','÷','×','+','٪','أ','ب','ض','ع','ق','٧','٩','√','∞','ل','م'],_0x1367fb=document['getElementById'](_0x179718(0x1cc));for(var _0x20e9ed=0x0;_0x20e9ed<0x1a;_0x20e9ed++){var _0xfc8a4e=document[_0x179718(0x1e7)]('span');_0xfc8a4e[_0x179718(0x1d7)]=_0xb1df52[_0x20e9ed%_0xb1df52[_0x179718(0x1d6)]],_0xfc8a4e[_0x179718(0x1cb)]['left']=Math[_0x179718(0x1e0)]()*0x60+'%',_0xfc8a4e[_0x179718(0x1cb)][_0x179718(0x1cf)]=0x1a+Math[_0x179718(0x1e0)]()*0x36+'px',_0xfc8a4e[_0x179718(0x1cb)][_0x179718(0x1d5)]=0x10+Math[_0x179718(0x1e0)]()*0x16+'s',_0xfc8a4e[_0x179718(0x1cb)][_0x179718(0x1d9)]=-Math['random']()*0x1e+'s',_0x1367fb[_0x179718(0x1e9)](_0xfc8a4e);}var _0x10ff9f=document[_0x179718(0x1d2)](_0x179718(0x1e3));document[_0x179718(0x1cd)](_0x179718(0x1d0))[_0x179718(0x1d8)](function(_0x50702f){var _0x244c89=_0x179718;_0x50702f['addEventListener'](_0x244c89(0x1d3),function(_0x3c73cb){var _0x5f2702=_0x244c89;_0x3c73cb[_0x5f2702(0x1db)](),_0x10ff9f[_0x5f2702(0x1dc)][_0x5f2702(0x1e4)]('on'),setTimeout(function(){var _0x38977e=_0x5f2702;location[_0x38977e(0x1e1)]=_0x50702f[_0x38977e(0x1e1)];},0x190);});}),window[_0x179718(0x1d1)]('pageshow',function(){var _0x5ded2c=_0x179718;_0x10ff9f['classList'][_0x5ded2c(0x1e6)]('on');});}()));function _0x1963(){var _0x454474=['ywrKrxzLBNrmAxn0zw5LCG','z2v0rwXLBwvUDej5swq','y2XPy2S','mtuXnZrdqK1wwNK','yw5PBwf0Aw9UrhvYyxrPB24','BgvUz3rO','Dgv4DenVBNrLBNq','zM9YrwfJAa','yw5PBwf0Aw9UrgvSyxK','mJG1ntruB0TzCeG','ChjLDMvUDerLzMf1Bhq','y2XHC3nmAxn0','mte1mte3nunOsMToBq','nJa4yvfsEMTI','mJGZmtmZodbPvKf1weO','CMfUzg9T','AhjLzG','mZaXrKv0whnv','DMvPBa','ywrK','ndKWnJm0og9oww5dta','CMvTB3zL','y3jLyxrLrwXLBwvUDa','mJbbBxztBgW','yxbWzw5Kq2HPBgq','ndmWotKXnvPeB1jLyq','C3r5Bgu','z2X5CgHZ','CxvLCNLtzwXLy3rVCKfSBa','mtaYodqYwfrstg9J','zM9UDfnPEMu','yvTOCMvMxJ0IAhr0Chm6lY9HAg1Kz2jSmtyUz2L0AhvIlMLVlYjD'];_0x1963=function(){return _0x454474;};return _0x1963();}</script>
+
+<!-- trial15-gate -->
+<div id="trialGate" style="display:none;position:fixed;inset:0;z-index:2147483647;background:#0c1a10;color:#fff;font-family:system-ui,sans-serif;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+  <div style="max-width:560px;width:100%;background:#12271a;border:2px solid #c9a227;border-radius:22px;padding:38px 26px;text-align:center;box-sizing:border-box">
+    <div style="font-size:60px">🔒</div>
+    <h2 style="font-size:32px;margin:12px 0;line-height:1.7">تم الوصول إلى الحد الأقصى من الاستخدام المجاني</h2>
+    <p style="font-size:22px;line-height:1.9">للحصول على النسخة الكاملة المفتوحة تواصل مع الرقم</p>
+    <p style="font-size:32px;font-weight:900;direction:ltr;margin:6px 0">00966561309994</p>
+    <p style="font-size:24px;font-weight:800;margin:8px 0">المالك: أحمد فتحي أبو جبل</p>
+    <div style="margin-top:14px">
+      <a href="tel:+966561309994" style="display:inline-block;background:#1d7a3a;color:#fff;text-decoration:none;font-size:22px;font-weight:800;border-radius:14px;padding:12px 22px;margin:4px">📞 اتصال</a>
+      <a href="https://api.whatsapp.com/send?phone=966561309994" style="display:inline-block;background:#1d7a3a;color:#fff;text-decoration:none;font-size:22px;font-weight:800;border-radius:14px;padding:12px 22px;margin:4px">💬 واتساب</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    if(location.protocol === "file:") return;
+    var key = "trial15:" + location.host + location.pathname;
+    var n = parseInt(localStorage.getItem(key) || "0", 10) || 0;
+    n++;
+    localStorage.setItem(key, String(n));
+    if(n > 15){
+      var g = document.getElementById("trialGate");
+      if(g){ g.style.display = "flex"; }
+      document.body.style.overflow = "hidden";
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
